@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,300;1,700&family=Barlow:wght@300;400;500;600&family=Bebas+Neue&family=Courier+Prime:wght@400;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #f5f0eb;
+  --bg2:      #ece7df;
+  --white:    #ffffff;
+  --card:     #ffffff;
+  --border:   #dbd6cc;
+  --amber:    #c8891f;
+  --amber2:   #e09a28;
+  --amber3:   #a06810;
+  --charcoal: #1a1a1a;
+  --ink:      #1a1a1a;
+  --muted:    #6b6560;
+  --light:    #b0a89a;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Barlow', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--amber); color: #fff; }
+
+/* ── custom cursor ── */
+.cur {
+  position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99999;
+  transform: translate(-50%, -50%);
+}
+.cur-dot {
+  width: 10px; height: 10px;
+  background: var(--amber);
+  border-radius: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: width .15s, height .15s;
+}
+.cur-ring {
+  width: 38px; height: 38px;
+  border: 1.5px solid rgba(200,137,31,.5);
+  border-radius: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: width .2s, height .2s, border-color .2s;
+}
+.cur.big .cur-dot  { width: 16px; height: 16px; }
+.cur.big .cur-ring { width: 58px; height: 58px; border-color: rgba(200,137,31,.8); }
+
+/* ── scroll reveals ── */
+.rv {
+  opacity: 0;
+  transform: translateY(42px);
+  transition: opacity 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1);
+}
+.rv.show { opacity: 1; transform: translateY(0); }
+.rv.from-left  { transform: translateX(-42px); }
+.rv.from-right { transform: translateX(42px); }
+.rv.from-left.show, .rv.from-right.show { transform: translateX(0); }
+.d1 { transition-delay: .08s; }
+.d2 { transition-delay: .18s; }
+.d3 { transition-delay: .30s; }
+.d4 { transition-delay: .44s; }
+.d5 { transition-delay: .60s; }
+.d6 { transition-delay: .78s; }
+
+/* ── noise overlay ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 9000;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .025;
+  mix-blend-mode: multiply;
+}
+
+/* ── scrollbar ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--amber); }
+
+#root { width: 100%; max-width: 100%; }
+
+/* ── button hover: glow + scale + slight rotate ── */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  transition: transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .28s ease, background .18s ease, gap .2s ease !important;
+}
+.btn-cta:hover {
+  transform: scale(1.05) rotate(-0.6deg) !important;
+  box-shadow: 0 10px 36px rgba(200,137,31,.5), 0 2px 8px rgba(200,137,31,.3) !important;
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  transition: transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .28s ease, border-color .18s ease !important;
+}
+.btn-outline:hover {
+  transform: scale(1.04) rotate(0.5deg) !important;
+  box-shadow: 0 6px 24px rgba(200,137,31,.22) !important;
+  border-color: var(--amber) !important;
+}
+.btn-submit {
+  transition: transform .28s cubic-bezier(.34,1.56,.64,1), box-shadow .28s ease, background .18s ease !important;
+}
+.btn-submit:hover {
+  transform: scale(1.03) rotate(-0.4deg) !important;
+  box-shadow: 0 8px 30px rgba(200,137,31,.45) !important;
+  background: var(--amber2) !important;
+}
+
+/* ── floating / bounce keyframes ── */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-10px); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%      { transform: translateY(-7px) rotate(0.5deg); }
+  66%      { transform: translateY(-4px) rotate(-0.3deg); }
+}
+@keyframes craneSwing {
+  0%, 100% { transform: rotate(0deg); transform-origin: top center; }
+  25%       { transform: rotate(1.2deg); transform-origin: top center; }
+  75%       { transform: rotate(-1.2deg); transform-origin: top center; }
+}
+@keyframes bobBadge {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-5px) scale(1.02); }
+}
